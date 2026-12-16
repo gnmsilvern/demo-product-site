@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PicklePager :: Find a pickleball game. Fill a court.</title>
+  <meta name="description" content="PicklePager lets you post pickleball games and find open spots to join near you. Post it, page it, play it.">
+  <meta property="og:title" content="PicklePager :: Find a pickleball game. Fill a court.">
+  <meta property="og:description" content="Post a pickleball game in 30 seconds. Find open spots near you. Totally radical.">
+  <meta name="theme-color" content="#14005c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===== Scrolling banner ===== -->
+  <div class="marquee" role="region" aria-label="Announcements">
+    <div class="marquee__track">
+      <span>★ NEW! Post a game in 30 seconds flat ★</span>
+      <span>★ 4 spots open at a court near you RIGHT NOW ★</span>
+      <span>★ No more 47-message group chats to fill one court ★</span>
+      <span>★ Bookmark this page! (Ctrl+D) ★</span>
+      <span aria-hidden="true">★ NEW! Post a game in 30 seconds flat ★</span>
+      <span aria-hidden="true">★ 4 spots open at a court near you RIGHT NOW ★</span>
+      <span aria-hidden="true">★ No more 47-message group chats to fill one court ★</span>
+      <span aria-hidden="true">★ Bookmark this page! (Ctrl+D) ★</span>
+    </div>
+  </div>
+
+  <div class="page">
+
+    <!-- ===== Header ===== -->
+    <header class="masthead">
+      <div class="logo" aria-label="PicklePager">
+        <span class="logo__ball" aria-hidden="true"></span>
+        <span class="logo__text">Pickle<span>Pager</span></span>
+      </div>
+      <p class="tagline">Your on-ramp to the information superhighway of <b>pickleball</b>.</p>
+      <nav class="nav" aria-label="Main">
+        <a class="btn95" href="#how">How it works</a>
+        <a class="btn95" href="#features">Features</a>
+        <a class="btn95" href="#screens">Screenshots</a>
+        <a class="btn95" href="#faq">FAQ</a>
+        <a class="btn95 btn95--hot" href="#signup">Get it!</a>
+      </nav>
+    </header>
+
+    <main id="main">
+
+      <!-- ===== Hero ===== -->
+      <section class="hero panel">
+        <div class="hero__copy">
+          <h1 class="rainbow">Find a game.<br>Fill a court.</h1>
+          <p class="lead">
+            PicklePager is the easiest way to <b>post a pickleball game</b> and let other players
+            <b>find a spot and join</b>. No group-text chaos. No "who's in?" times twelve.
+            Just courts, times and the people who want to play.
+          </p>
+          <div class="hero__cta">
+            <a class="btn95 btn95--big btn95--hot" href="#signup">Get early access</a>
+            <a class="btn95 btn95--big" href="#how">See how it works</a>
+          </div>
+          <p class="construction">
+            <span class="construction__sign" aria-hidden="true">!</span>
+            <span><b>Under construction!</b> PicklePager is a demo. Pardon our dust.</span>
+          </p>
+        </div>
+
+        <!-- Pager graphic, made of pure HTML/CSS -->
+        <div class="pager" aria-hidden="true">
+          <div class="pager__screen">
+            <div class="pager__line blink-cursor">PAGE: GAME FOUND</div>
+            <div class="pager__line">SAT 9:00A RIVERSIDE</div>
+            <div class="pager__line">DBLS 3.0-3.5 &nbsp;2 LEFT</div>
+          </div>
+          <div class="pager__buttons">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== How it works ===== -->
+      <section id="how" class="panel">
+        <h2 class="section-title"><span>How it works</span></h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step__num">1</div>
+            <h3>Post a game</h3>
+            <p>Pick a court, a time, singles or doubles, and the skill level you want. Say how many spots are open. Done.</p>
+          </li>
+          <li class="step">
+            <div class="step__num">2</div>
+            <h3>Players find it</h3>
+            <p>Nearby players browse open games by day, distance and level, and see exactly how many spots are left.</p>
+          </li>
+          <li class="step">
+            <div class="step__num">3</div>
+            <h3>They join. You play.</h3>
+            <p>One tap to grab a spot. Everyone gets a heads-up when the court fills or plans change.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- ===== Features ===== -->
+      <section id="features" class="panel">
+        <h2 class="section-title"><span>Features</span></h2>
+        <div class="features">
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">🗺️</div>
+            <h3>Games near you</h3>
+            <p>See open games at courts around town, sorted by distance and start time.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">📶</div>
+            <h3>Skill-level matching</h3>
+            <p>Hosts set a level range, so beginners find beginners and bangers find bangers.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">📟</div>
+            <h3>Instant pages</h3>
+            <p>Get pinged when someone joins your game, a spot opens up, or a game you like is posted.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">🔁</div>
+            <h3>Recurring games</h3>
+            <p>Running Tuesday night doubles every week? Post it once and it repeats.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">⏳</div>
+            <h3>Waitlists</h3>
+            <p>Court full? Hop on the waitlist and move up automatically if someone drops.</p>
+          </article>
+          <article class="feature">
+            <div class="feature__icon" aria-hidden="true">👥</div>
+            <h3>Groups &amp; clubs</h3>
+            <p>Keep games private to your crew, or open them up to anyone at your level.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== Screenshots ===== -->
+      <section id="screens" class="panel">
+        <h2 class="section-title"><span>Screenshots</span></h2>
+        <p class="center">Try the buttons. (It's a demo, so nothing is saved.)</p>
+        <div class="screens">
+
+          <!-- Window 1: Find a game -->
+          <figure class="win">
+            <div class="win__titlebar">
+              <span class="win__title">📟 PicklePager.exe - Find a Game</span>
+              <span class="win__controls" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span>
+            </div>
+            <div class="win__menubar" aria-hidden="true"><u>F</u>ile &nbsp; <u>E</u>dit &nbsp; <u>V</u>iew &nbsp; <u>H</u>elp</div>
+            <div class="win__body">
+              <div class="filters" aria-hidden="true">
+                <span class="chip">This weekend</span>
+                <span class="chip">Within 5 mi</span>
+                <span class="chip">3.0 – 3.5</span>
+              </div>
+              <ul class="games">
+                <li class="game">
+                  <div class="game__info">
+                    <b>Sat 9:00 AM · Riverside Park</b>
+                    <small>Doubles · 3.0–3.5 · Hosted by Dana</small>
+                  </div>
+                  <div class="game__side">
+                    <span class="spots" data-spots="2">2 spots left</span>
+                    <button class="btn95 btn95--small js-join" type="button">Join</button>
+                  </div>
+                </li>
+                <li class="game">
+                  <div class="game__info">
+                    <b>Sat 11:30 AM · Elm Street Rec Center</b>
+                    <small>Open play · All levels · Hosted by Marcus</small>
+                  </div>
+                  <div class="game__side">
+                    <span class="spots" data-spots="5">5 spots left</span>
+                    <button class="btn95 btn95--small js-join" type="button">Join</button>
+                  </div>
+                </li>
+                <li class="game">
+                  <div class="game__info">
+                    <b>Sun 7:00 AM · Lakeside Courts</b>
+                    <small>Doubles · 3.5–4.0 · Hosted by Priya</small>
+                  </div>
+                  <div class="game__side">
+                    <span class="spots" data-spots="1">1 spot left</span>
+                    <button class="btn95 btn95--small js-join" type="button">Join</button>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="win__status" aria-hidden="true"><span>3 games found</span><span>Connected at 56k</span></div>
+            <figcaption class="sr-only">Mock screen: a list of open pickleball games with Join buttons.</figcaption>
+          </figure>
+
+          <!-- Window 2: Post a game -->
+          <figure class="win">
+            <div class="win__titlebar">
+              <span class="win__title">📟 PicklePager.exe - Post a Game</span>
+              <span class="win__controls" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span>
+            </div>
+            <div class="win__menubar" aria-hidden="true"><u>F</u>ile &nbsp; <u>E</u>dit &nbsp; <u>V</u>iew &nbsp; <u>H</u>elp</div>
+            <form class="win__body postform js-post" action="#" autocomplete="off">
+              <label>Court <input type="text" value="Riverside Park, court 3" readonly></label>
+              <div class="row">
+                <label>Day <input type="text" value="Sat, Jan 9" readonly></label>
+                <label>Time <input type="text" value="9:00 AM" readonly></label>
+              </div>
+              <div class="row">
+                <label>Format
+                  <select disabled><option>Doubles</option></select>
+                </label>
+                <label>Level
+                  <select disabled><option>3.0 – 3.5</option></select>
+                </label>
+              </div>
+              <label>Open spots <input type="text" value="3" readonly></label>
+              <label class="check"><input type="checkbox" checked disabled> Repeat every week</label>
+              <div class="postform__actions">
+                <button class="btn95" type="submit">Post game!</button>
+                <span class="postform__msg" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+            <div class="win__status" aria-hidden="true"><span>Ready</span><span>Connected at 56k</span></div>
+            <figcaption class="sr-only">Mock screen: a short form to post a game with court, day, time, format, level and open spots.</figcaption>
+          </figure>
+
+        </div>
+      </section>
+
+      <!-- ===== Testimonials-free stats strip ===== -->
+      <section class="panel stats">
+        <div class="stat"><b>30 sec</b><span>to post a game</span></div>
+        <div class="stat"><b>1 tap</b><span>to join one</span></div>
+        <div class="stat"><b>0</b><span>group texts needed</span></div>
+      </section>
+
+      <!-- ===== FAQ ===== -->
+      <section id="faq" class="panel">
+        <h2 class="section-title"><span>FAQ</span></h2>
+        <div class="faq">
+          <details>
+            <summary>Is PicklePager free?</summary>
+            <p>Yes. Posting and joining games is free while we're in early access.</p>
+          </details>
+          <details>
+            <summary>Do I need to be good at pickleball?</summary>
+            <p>Nope. Every game shows a skill range, so you can find one that fits, from total beginner to tournament regular.</p>
+          </details>
+          <details>
+            <summary>Can I keep a game private to my group?</summary>
+            <p>Yes. Make a group, invite your regulars, and post games only they can see. Or open a game up when you need a fourth.</p>
+          </details>
+          <details>
+            <summary>What if someone drops out?</summary>
+            <p>The spot opens back up, the next person on the waitlist gets it, and everyone in the game gets a page.</p>
+          </details>
+          <details>
+            <summary>Does it book the court for me?</summary>
+            <p>Not yet. PicklePager organizes the players; you still reserve the court the usual way where your courts need it.</p>
+          </details>
+          <details>
+            <summary>Why does this site look like 1997?</summary>
+            <p>Because the best things in life have a little nostalgia. The app itself is modern, we promise.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===== Sign up / CTA ===== -->
+      <section id="signup" class="panel signup">
+        <h2 class="section-title"><span>Sign our guestbook!</span></h2>
+        <p class="center lead">
+          PicklePager is in early access. Want in? Send us a note and we'll page you when it's ready.
+        </p>
+        <div class="center">
+          <!-- Replace the address below with your own before publishing. -->
+          <a class="btn95 btn95--big btn95--hot" href="mailto:hello@example.com?subject=PicklePager%20early%20access">✉ Email us for an invite</a>
+        </div>
+        <p class="center small">We'll only use your email to reply. Pinky swear.</p>
+      </section>
+
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+      <div class="counter" aria-label="Visitor counter">
+        <span>You are visitor number</span>
+        <span class="counter__digits js-counter">0001997</span>
+        <small>(give or take)</small>
+      </div>
+
+      <div class="badges" aria-hidden="true">
+        <span class="badge badge--a">Best viewed at<br>800×600</span>
+        <span class="badge badge--b">Made with<br>Notepad</span>
+        <span class="badge badge--c">Y2K<br>ready!</span>
+        <span class="badge badge--d">Under<br>construction</span>
+      </div>
+
+      <nav class="webring" aria-label="Webring">
+        <a href="#main">&laquo; Prev</a>
+        <span>Pickleball Webring</span>
+        <a href="#main">Next &raquo;</a>
+      </nav>
+
+      <p class="small">&copy; <span class="js-year">2026</span> PicklePager. A demo product. All rights reserved, all dinks returned.</p>
+      <p class="small"><a href="#main">Back to top ▲</a></p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
