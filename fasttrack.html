@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FastTrack sign-up preview (demo)</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: linear-gradient(135deg, #0b1f3a 0%, #12325e 55%, #1b4f8f 100%);
+    color: #0f1a2b;
+    display: flex; flex-direction: column;
+    min-height: 100vh;
+  }
+  .demo-banner {
+    background: #ffd84d; color: #1a1400;
+    font-size: 18px; font-weight: 700; line-height: 1.3;
+    text-align: center; padding: 10px 16px;
+  }
+  .topbar {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 32px; color: #fff;
+  }
+  .logo {
+    width: 40px; height: 40px; border-radius: 10px;
+    background: #4cc38a; color: #062b1a;
+    display: grid; place-items: center;
+    font-weight: 900; font-size: 22px;
+  }
+  .brand { font-size: 24px; font-weight: 800; letter-spacing: -0.01em; }
+  .brand small { font-weight: 500; opacity: .8; font-size: 16px; margin-left: 8px; }
+  main {
+    flex: 1;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+    gap: 40px; align-items: center;
+    max-width: 1180px; width: 100%; margin: 0 auto; padding: 8px 32px 12px;
+  }
+  .pitch { color: #fff; }
+  .pitch h2 { font-size: 40px; line-height: 1.1; margin: 0 0 14px; letter-spacing: -0.02em; }
+  .pitch p { font-size: 20px; line-height: 1.45; margin: 0 0 16px; color: #d7e3f4; }
+  .pitch ul { list-style: none; margin: 0; padding: 0; font-size: 19px; color: #eaf1fb; }
+  .pitch li { margin: 8px 0; padding-left: 30px; position: relative; }
+  .pitch li::before { content: "\2713"; position: absolute; left: 0; color: #4cc38a; font-weight: 900; }
+  .card {
+    background: #fff; border-radius: 18px; padding: 26px 30px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+  }
+  h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .step { color: #3c4a5e; font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+  .progress { display: flex; gap: 6px; margin-bottom: 10px; }
+  .progress span { flex: 1; height: 6px; border-radius: 3px; background: #dde3ea; }
+  .progress span.on { background: #1f6feb; }
+  label { display: block; font-size: 18px; font-weight: 600; margin: 12px 0 5px; }
+  input[type="text"], input[type="email"] {
+    width: 100%; padding: 11px 14px; font-size: 20px;
+    border: 2px solid #b8c2ce; border-radius: 10px; color: #0f1a2b; background: #fff;
+  }
+  input[type="text"]:focus, input[type="email"]:focus { outline: none; border-color: #1f6feb; box-shadow: 0 0 0 4px rgba(31, 111, 235, .2); }
+  .intro { font-size: 18px; margin: 6px 0 8px; color: #24324a; }
+  .review { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; }
+  .review li { font-size: 18px; padding: 6px 0; border-bottom: 1px solid #e4e9ef; }
+  .review .k { display: block; font-size: 14px; color: #55627a; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .review .v { font-weight: 700; word-break: break-word; }
+  .review .blank { color: #8a95a8; font-weight: 500; font-style: italic; }
+  .terms { margin-top: 14px; padding: 12px 14px; background: #f1f5fb; border-radius: 10px; }
+  .terms label { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 19px; }
+  .terms input { width: 24px; height: 24px; accent-color: #1f6feb; }
+  .terms p { margin: 6px 0 0 34px; font-size: 16px; color: #3c4a5e; }
+  .error { color: #b3261e; font-size: 18px; font-weight: 700; min-height: 24px; margin-top: 8px; }
+  .row { display: flex; gap: 12px; margin-top: 16px; }
+  button {
+    flex: 1; padding: 13px; font-size: 20px; font-weight: 700;
+    border-radius: 10px; border: 0; cursor: pointer;
+  }
+  .primary { background: #1f6feb; color: #fff; }
+  .primary:hover { background: #1858c4; }
+  .secondary { background: #e3e8ef; color: #0f1a2b; }
+  .secondary:hover { background: #d3dae4; }
+  button:focus-visible { outline: 3px solid #ffd84d; outline-offset: 2px; }
+  .done { text-align: center; padding: 24px 0; }
+  .done .tick {
+    width: 72px; height: 72px; margin: 0 auto 14px; border-radius: 50%;
+    background: #4cc38a; color: #fff; display: grid; place-items: center;
+    font-size: 40px; font-weight: 900;
+  }
+  .done p { font-size: 20px; color: #24324a; }
+  footer { color: #c4d3e8; font-size: 15px; text-align: center; padding: 8px 16px 12px; }
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; gap: 16px; padding: 8px 16px 12px; }
+    .pitch h2 { font-size: 28px; }
+    .pitch p, .pitch ul { display: none; }
+    .topbar { padding: 12px 16px; }
+  }
+  @media (max-width: 520px) {
+    .card { padding: 20px 18px; }
+    h1 { font-size: 24px; }
+    .review { grid-template-columns: 1fr; }
+    .demo-banner { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="demo-banner" role="note">
+  Demo of a fictional product. Please use made-up details only. Nothing you enter is sent or saved.
+</div>
+<header class="topbar">
+  <div class="logo" aria-hidden="true">F</div>
+  <div class="brand">FastTrack<small>product demo</small></div>
+</header>
+<main>
+  <section class="pitch">
+    <h2>Get set up in three quick steps.</h2>
+    <p>This preview walks through the FastTrack sign-up flow with sample details.</p>
+    <ul>
+      <li>Tell us a little about you</li>
+      <li>Add where you live</li>
+      <li>Review and finish</li>
+    </ul>
+  </section>
+  <div class="card" id="app"></div>
+</main>
+<footer>FastTrack is fictional. Demo build v<span id="version"></span></footer>
+<script>
+// FastTrack sign-up preview: a 3-step demo flow.
+// The flow logic below has no DOM access, so it can be tested on its own.
+// The browser wiring at the bottom only runs when there is a page.
+
+// Bump the patch version (the last number) on every change to this page.
+var VERSION = '4.1.5';
+
+var STEPS = [
+  { title: 'About you', fields: [
+    { id: 'first', label: 'First name' },
+    { id: 'last', label: 'Last name' },
+    { id: 'email', label: 'Email', type: 'email' } ] },
+  { title: 'Where you live', fields: [
+    { id: 'city', label: 'City' },
+    { id: 'state', label: 'State' },
+    { id: 'zip', label: 'ZIP code' } ] },
+  { title: 'Review', fields: [] }
+];
+
+var TERMS = 'This is a demo of a fictional product, so nothing you enter is sent, saved or used for anything.';
+
+function createState() {
+  return { current: 0, answers: {} };
+}
+
+function blankValues(step) {
+  var values = {};
+  step.fields.forEach(function (f) { values[f.id] = ''; });
+  return values;
+}
+
+function valuesFor(step, source) {
+  var values = {};
+  step.fields.forEach(function (f) { values[f.id] = source[f.id] || ''; });
+  return values;
+}
+
+// Store what the person typed on the current step.
+function saveStep(state, values) {
+  STEPS[state.current].fields.forEach(function (f) {
+    state.answers[f.id] = (values && values[f.id]) || '';
+  });
+}
+
+// Move to a step and return the values its fields should show.
+function enterStep(state, index) {
+  state.current = index;
+  var source;
+  if (index === 0) {
+    source = Object.assign(state.answers, blankValues(STEPS[0]));
+  } else {
+    source = state.answers;
+  }
+  return valuesFor(STEPS[index], source);
+}
+
+// Used by Continue.
+function goNext(state, currentValues) {
+  saveStep(state, currentValues);
+  return enterStep(state, state.current + 1);
+}
+
+// Used when the browser moves between steps (Back button, browser back, swipe-back).
+function goTo(state, index, currentValues) {
+  if (currentValues) saveStep(state, currentValues);
+  return enterStep(state, index);
+}
+
+function goBack(state, currentValues) {
+  return goTo(state, state.current - 1, currentValues);
+}
+
+function isLastStep(state) {
+  return state.current === STEPS.length - 1;
+}
+
+function reviewItems(state) {
+  var items = [];
+  STEPS.forEach(function (step) {
+    step.fields.forEach(function (f) {
+      items.push({ label: f.label, value: state.answers[f.id] || '' });
+    });
+  });
+  return items;
+}
+
+function escapeHtml(text) {
+  return String(text)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function renderStep(state, values) {
+  var step = STEPS[state.current];
+  var html = '<h1>FastTrack sign-up preview</h1><div class="step">Step ' + (state.current + 1) +
+    ' of ' + STEPS.length + ': ' + escapeHtml(step.title) + '</div>';
+  html += '<div class="progress" aria-hidden="true">';
+  STEPS.forEach(function (s, i) { html += '<span' + (i <= state.current ? ' class="on"' : '') + '></span>'; });
+  html += '</div>';
+  if (step.fields.length) {
+    step.fields.forEach(function (f) {
+      html += '<label for="' + f.id + '">' + escapeHtml(f.label) + '</label>' +
+        '<input id="' + f.id + '" type="' + (f.type || 'text') + '" autocomplete="off" value="' +
+        escapeHtml(values[f.id] || '') + '">';
+    });
+  } else {
+    html += '<p class="intro">Please check the sample details:</p><ul class="review">';
+    reviewItems(state).forEach(function (item) {
+      html += '<li><span class="k">' + escapeHtml(item.label) + '</span>' +
+        (item.value ? '<span class="v">' + escapeHtml(item.value) + '</span>' : '<span class="blank">(blank)</span>') + '</li>';
+    });
+    html += '</ul>';
+    html += '<div class="terms"><label for="agree"><input id="agree" type="checkbox" autocomplete="off"> I agree to the demo terms</label>' +
+      '<p>' + escapeHtml(TERMS) + '</p></div>';
+    html += '<div class="error" id="error" role="alert"></div>';
+  }
+  html += '<div class="row">';
+  if (state.current > 0) html += '<button class="secondary" id="back" type="button">Back</button>';
+  html += '<button class="primary" id="next" type="button">' + (isLastStep(state) ? 'Finish' : 'Continue') + '</button></div>';
+  return html;
+}
+
+var FastTrack = {
+  VERSION: VERSION,
+  STEPS: STEPS,
+  createState: createState,
+  saveStep: saveStep,
+  enterStep: enterStep,
+  goNext: goNext,
+  goTo: goTo,
+  goBack: goBack,
+  isLastStep: isLastStep,
+  reviewItems: reviewItems,
+  escapeHtml: escapeHtml,
+  renderStep: renderStep
+};
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = FastTrack;
+}
+
+// Browser wiring.
+if (typeof document !== 'undefined') {
+  (function () {
+    var app = document.getElementById('app');
+    var version = document.getElementById('version');
+    if (version) version.textContent = VERSION;
+    var state = createState();
+
+    function readInputs() {
+      var values = {};
+      var found = true;
+      STEPS[state.current].fields.forEach(function (f) {
+        var input = document.getElementById(f.id);
+        if (input) values[f.id] = input.value; else found = false;
+      });
+      return found ? values : null;
+    }
+
+    function show(values) {
+      app.innerHTML = renderStep(state, values);
+      var back = document.getElementById('back');
+      if (back) back.onclick = function () { history.back(); };
+      document.getElementById('next').onclick = onNext;
+    }
+
+    function onNext() {
+      if (isLastStep(state)) {
+        var agree = document.getElementById('agree');
+        if (!agree || !agree.checked) {
+          var error = document.getElementById('error');
+          if (error) error.textContent = 'Please tick "I agree to the demo terms" to finish.';
+          return;
+        }
+        app.innerHTML = '<div class="done"><div class="tick" aria-hidden="true">&#10003;</div>' +
+          '<h1>All done</h1><p>That is the end of the FastTrack demo. Nothing was sent or saved.</p></div>';
+        return;
+      }
+      var values = goNext(state, readInputs());
+      history.pushState({ step: state.current }, '');
+      show(values);
+    }
+
+    window.addEventListener('popstate', function (event) {
+      var index = event.state && typeof event.state.step === 'number' ? event.state.step : 0;
+      show(goTo(state, index, readInputs()));
+    });
+
+    history.replaceState({ step: 0 }, '');
+    show(enterStep(state, 0));
+  })();
+}
+</script>
+</body>
+</html>
