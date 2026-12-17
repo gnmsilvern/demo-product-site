@@ -130,7 +130,7 @@
 // The browser wiring at the bottom only runs when there is a page.
 
 // Bump the patch version (the last number) on every change to this page.
-var VERSION = '4.1.5';
+var VERSION = '4.1.6';
 
 var STEPS = [
   { title: 'About you', fields: [
@@ -150,12 +150,6 @@ function createState() {
   return { current: 0, answers: {} };
 }
 
-function blankValues(step) {
-  var values = {};
-  step.fields.forEach(function (f) { values[f.id] = ''; });
-  return values;
-}
-
 function valuesFor(step, source) {
   var values = {};
   step.fields.forEach(function (f) { values[f.id] = source[f.id] || ''; });
@@ -172,13 +166,10 @@ function saveStep(state, values) {
 // Move to a step and return the values its fields should show.
 function enterStep(state, index) {
   state.current = index;
-  var source;
-  if (index === 0) {
-    source = Object.assign(state.answers, blankValues(STEPS[0]));
-  } else {
-    source = state.answers;
-  }
-  return valuesFor(STEPS[index], source);
+  // Always show what was saved, so going back (Back button, browser back,
+  // swipe-back) keeps earlier answers. A fresh start is blank because
+  // answers starts empty; never write blanks over the saved answers here.
+  return valuesFor(STEPS[index], state.answers);
 }
 
 // Used by Continue.
