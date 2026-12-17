@@ -12,6 +12,12 @@ It's plain static HTML, CSS and JavaScript with no build step, so it runs on Git
 - `assets/` — original SVG favicon and background tile
 - `.nojekyll` — tells GitHub Pages to serve the files exactly as they are
 
+## FastTrack sign-up demo
+
+- `fasttrack.html` — a 3-step FastTrack sign-up demo, with Save and finish later on step 2 and Review
+- `fasttrack-drafts.js` — the draft service behind Save and finish later: one-time 7-day links, the ZIP check, and deleting drafts. On this static site it runs in the browser tab with an in-memory store, and the email is shown on the page instead of being sent
+- `tests/` — run with `node --test tests/*.test.js` (Node 18 or newer, no install needed)
+
 ## Publish on GitHub Pages
 
 1. In this repo on GitHub, open **Settings → Pages**.

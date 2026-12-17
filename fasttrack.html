@@ -88,6 +88,28 @@
     font-size: 40px; font-weight: 900;
   }
   .done p { font-size: 20px; color: #24324a; }
+  .save-later { display: flex; justify-content: center; margin-top: 8px; }
+  .save-later button {
+    flex: none; background: transparent; color: #1858c4; text-decoration: underline;
+    font-size: 18px; font-weight: 600; padding: 10px 4px;
+  }
+  .welcome {
+    background: #e7f6ee; color: #0b5d36; border-radius: 10px;
+    padding: 10px 14px; font-size: 17px; font-weight: 600; margin: 6px 0 4px;
+  }
+  .card h2 { font-size: 26px; margin: 0 0 8px; }
+  .card .lead { font-size: 18px; line-height: 1.45; margin: 0 0 4px; color: #24324a; }
+  .card .small { font-size: 16px; line-height: 1.5; color: #3c4a5e; }
+  .card ul.small { margin: 14px 0 0; padding-left: 22px; }
+  .sent { text-align: center; padding: 8px 0 4px; }
+  .demo-inbox {
+    max-width: 560px; margin: 16px 0 0; background: #fff8d6; color: #1a1400;
+    border: 2px dashed #b89400; border-radius: 12px; padding: 14px 16px; font-size: 16px;
+  }
+  .demo-inbox[hidden] { display: none; }
+  .demo-inbox h2 { font-size: 17px; margin: 0 0 6px; }
+  .demo-inbox pre { white-space: pre-wrap; word-break: break-all; font-size: 14px; margin: 8px 0; }
+  .demo-inbox a { color: #1858c4; font-weight: 700; }
   footer { color: #c4d3e8; font-size: 15px; text-align: center; padding: 8px 16px 12px; }
   @media (max-width: 900px) {
     main { grid-template-columns: 1fr; gap: 16px; padding: 8px 16px 12px; }
@@ -121,16 +143,20 @@
       <li>Review and finish</li>
     </ul>
   </section>
-  <div class="card" id="app"></div>
+  <div>
+    <div class="card" id="app"></div>
+    <section class="demo-inbox" id="demo-inbox" hidden aria-live="polite"></section>
+  </div>
 </main>
 <footer>FastTrack is fictional. Demo build v<span id="version"></span></footer>
+<script src="fasttrack-drafts.js"></script>
 <script>
 // FastTrack sign-up preview: a 3-step demo flow.
 // The flow logic below has no DOM access, so it can be tested on its own.
 // The browser wiring at the bottom only runs when there is a page.
 
 // Bump the patch version (the last number) on every change to this page.
-var VERSION = '4.1.6';
+var VERSION = '4.1.7';
 
 var STEPS = [
   { title: 'About you', fields: [
@@ -211,13 +237,35 @@ function escapeHtml(text) {
     .replace(/'/g, '&#39;');
 }
 
-function renderStep(state, values) {
+// Save and finish later is offered on step 2 and Review (plan answer 7.3 A),
+// with the email filled in from step 1.
+function canSaveOnStep(index) {
+  return index === 1 || index === 2;
+}
+
+// Put a saved draft back and move to its step, with every answer filled in.
+// This goes through enterStep, the same code Back uses, so it relies on the
+// 4.1.6 Back fix: before it, entering step 1 wrote blanks over the answers.
+function restoreDraft(state, draft) {
+  var saved = draft.answers || {};
+  state.answers = {};
+  STEPS.forEach(function (step) {
+    step.fields.forEach(function (f) { state.answers[f.id] = saved[f.id] || ''; });
+  });
+  return enterStep(state, draft.step);
+}
+
+function renderStep(state, values, options) {
+  options = options || {};
   var step = STEPS[state.current];
   var html = '<h1>FastTrack sign-up preview</h1><div class="step">Step ' + (state.current + 1) +
     ' of ' + STEPS.length + ': ' + escapeHtml(step.title) + '</div>';
   html += '<div class="progress" aria-hidden="true">';
   STEPS.forEach(function (s, i) { html += '<span' + (i <= state.current ? ' class="on"' : '') + '></span>'; });
   html += '</div>';
+  if (options.welcome) {
+    html += '<div class="welcome" role="status">Welcome back. Your answers are filled in, so you can pick up here.</div>';
+  }
   if (step.fields.length) {
     step.fields.forEach(function (f) {
       html += '<label for="' + f.id + '">' + escapeHtml(f.label) + '</label>' +
@@ -238,7 +286,78 @@ function renderStep(state, values) {
   html += '<div class="row">';
   if (state.current > 0) html += '<button class="secondary" id="back" type="button">Back</button>';
   html += '<button class="primary" id="next" type="button">' + (isLastStep(state) ? 'Finish' : 'Continue') + '</button></div>';
+  if (options.canSave && canSaveOnStep(state.current)) {
+    html += '<div class="save-later"><button id="save-later" type="button">Save and finish later</button></div>';
+  }
   return html;
+}
+
+// Box 3: confirm the address before anything is sent (risk 5.6).
+function renderConfirm(email, error) {
+  return '<h2>Email yourself a link to finish later</h2>' +
+    '<p class="lead">We\'ll send one link to this address. Check it\'s right, because anyone who gets the link can open your saved answers.</p>' +
+    '<label for="confirm-email">Email</label>' +
+    '<input id="confirm-email" type="email" autocomplete="off" value="' + escapeHtml(email || '') + '">' +
+    '<ul class="small">' +
+    '<li>We use this address only for this one email. No reminders or marketing.</li>' +
+    '<li>The email holds just the link: no name, answers or bank name.</li>' +
+    '<li>The link works once and lasts 7 days. After that, your saved answers and this address are deleted.</li>' +
+    '</ul>' +
+    '<div class="error" id="error" role="alert">' + escapeHtml(error || '') + '</div>' +
+    '<div class="row"><button class="secondary" id="keep-going" type="button">Keep going</button>' +
+    '<button class="primary" id="send-link" type="button">Send link</button></div>';
+}
+
+// Box 4.
+function renderSent(sentTo, canChange) {
+  return '<div class="sent"><h2>Check your email</h2>' +
+    '<p class="lead">We sent a link to <b>' + escapeHtml(sentTo) + '</b>. Open it on any device within 7 days to pick up where you left off.</p>' +
+    '<p class="small">Nothing after a few minutes? Check your spam folder. You can close this page now.</p></div>' +
+    (canChange ? '<div class="row"><button class="secondary" id="change-email" type="button">Use a different email</button></div>' : '');
+}
+
+// Box 6, link still good: re-type the ZIP code before answers show (plan answer 7.2 B).
+function renderZip(error) {
+  return '<h2>Welcome back</h2>' +
+    '<p class="lead">To keep your answers private, type the ZIP code you entered before. Then we\'ll show your saved sign-up.</p>' +
+    '<label for="zip-check">ZIP code</label>' +
+    '<input id="zip-check" type="text" inputmode="numeric" autocomplete="off" value="">' +
+    '<div class="error" id="error" role="alert">' + escapeHtml(error || '') + '</div>' +
+    '<div class="row"><button class="primary" id="show-answers" type="button">Show my answers</button></div>';
+}
+
+// Box 9. kind is 'used', 'expired' or 'finished'.
+function renderBadLink(kind, sentTo, tooManyTries) {
+  if (kind === 'used') {
+    return '<h2>This link has already been used</h2>' +
+      '<p class="lead">' + (tooManyTries
+        ? 'The ZIP code didn\'t match too many times, so this link stopped working. Your answers are still saved.'
+        : 'Each link opens your answers once, and a newer link replaces older ones. Your answers are still saved.') + '</p>' +
+      '<p class="small">' + (sentTo
+        ? 'We can send a new link to ' + escapeHtml(sentTo) + ', the address you saved with.'
+        : 'We can send a new link to the address you saved with.') + '</p>' +
+      '<div class="row"><button class="secondary" id="start-over" type="button">Start over</button>' +
+      '<button class="primary" id="resend" type="button">Email me a new link</button></div>';
+  }
+  var finished = kind === 'finished';
+  return '<h2>' + (finished ? 'This sign-up is already finished' : 'This link has expired') + '</h2>' +
+    '<p class="lead">' + (finished
+      ? 'This sign-up was already finished, so there are no saved answers left to open.'
+      : 'Links last 7 days. Your saved answers and email address were deleted when it expired, so you would start a new sign-up.') + '</p>' +
+    '<div class="row"><button class="primary" id="start-over" type="button">Start a new sign-up</button></div>';
+}
+
+// Demo only: shows the email the real build would send through the
+// confirmation email queue. Nothing is emailed from this page.
+function renderDemoEmail(mail) {
+  var lines = escapeHtml(mail.text);
+  var link = /(https?:\/\/[^\s<]+|[^\s<]*#resume=[A-Za-z0-9_-]+)/.exec(mail.text);
+  if (link) lines = lines.replace(escapeHtml(link[1]), '<a href="' + escapeHtml(link[1]) + '">' + escapeHtml(link[1]) + '</a>');
+  return '<h2>Demo inbox: the email we would send</h2>' +
+    '<div><b>To:</b> ' + escapeHtml(mail.to) + '</div>' +
+    '<div><b>Subject:</b> ' + escapeHtml(mail.subject) + '</div>' +
+    '<pre>' + lines + '</pre>' +
+    '<div class="small">Demo only: nothing was emailed. The saved draft lives in this tab\'s memory, so open the link here in this tab.</div>';
 }
 
 var FastTrack = {
@@ -253,7 +372,14 @@ var FastTrack = {
   isLastStep: isLastStep,
   reviewItems: reviewItems,
   escapeHtml: escapeHtml,
-  renderStep: renderStep
+  canSaveOnStep: canSaveOnStep,
+  restoreDraft: restoreDraft,
+  renderStep: renderStep,
+  renderConfirm: renderConfirm,
+  renderSent: renderSent,
+  renderZip: renderZip,
+  renderBadLink: renderBadLink,
+  renderDemoEmail: renderDemoEmail
 };
 
 if (typeof module !== 'undefined' && module.exports) {
@@ -264,35 +390,80 @@ if (typeof module !== 'undefined' && module.exports) {
 if (typeof document !== 'undefined') {
   (function () {
     var app = document.getElementById('app');
+    var inbox = document.getElementById('demo-inbox');
     var version = document.getElementById('version');
     if (version) version.textContent = VERSION;
+    var drafts = window.FastTrackDrafts;
     var state = createState();
+    var service = null;   // the draft service, once encryption is ready
+    var draftId = null;   // the saved draft this sign-up belongs to, if any
+    var savedFrom = 0;    // the step Save and finish later was tapped on
+    var linkToken = '';   // the token from the link being opened, kept only in memory
+
+    function $(id) { return document.getElementById(id); }
+
+    // Demo: the service runs in this tab with an in-memory store and a key
+    // made for this page load. A real build runs it on the server.
+    function startService() {
+      if (!drafts || !window.crypto || !window.crypto.subtle || typeof TextEncoder === 'undefined') {
+        return Promise.resolve();
+      }
+      return drafts.generateKey(window.crypto).then(function (key) {
+        service = drafts.createDraftService({
+          store: drafts.createMemoryStore(),
+          crypto: drafts.createWebCrypto(window.crypto, key),
+          mailer: drafts.createQueueMailer(showDemoEmail),
+          linkBase: location.href
+        });
+      }, function () { service = null; });
+    }
+
+    function showDemoEmail(mail) {
+      if (inbox) {
+        inbox.innerHTML = renderDemoEmail(mail);
+        inbox.hidden = false;
+      }
+    }
 
     function readInputs() {
       var values = {};
       var found = true;
       STEPS[state.current].fields.forEach(function (f) {
-        var input = document.getElementById(f.id);
+        var input = $(f.id);
         if (input) values[f.id] = input.value; else found = false;
       });
       return found ? values : null;
     }
 
-    function show(values) {
-      app.innerHTML = renderStep(state, values);
-      var back = document.getElementById('back');
+    function show(values, options) {
+      options = options || {};
+      app.innerHTML = renderStep(state, values, { welcome: options.welcome, canSave: !!service });
+      var back = $('back');
       if (back) back.onclick = function () { history.back(); };
-      document.getElementById('next').onclick = onNext;
+      $('next').onclick = onNext;
+      var save = $('save-later');
+      if (save) save.onclick = onSaveLater;
+    }
+
+    function startOver() {
+      state = createState();
+      draftId = null;
+      linkToken = '';
+      history.replaceState({ step: 0 }, '');
+      show(enterStep(state, 0));
     }
 
     function onNext() {
       if (isLastStep(state)) {
-        var agree = document.getElementById('agree');
+        var agree = $('agree');
         if (!agree || !agree.checked) {
-          var error = document.getElementById('error');
+          var error = $('error');
           if (error) error.textContent = 'Please tick "I agree to the demo terms" to finish.';
           return;
         }
+        // Box 8: finished, so delete the saved answers and address now.
+        if (service && draftId) service.finish(draftId);
+        draftId = null;
         app.innerHTML = '<div class="done"><div class="tick" aria-hidden="true">&#10003;</div>' +
           '<h1>All done</h1><p>That is the end of the FastTrack demo. Nothing was sent or saved.</p></div>';
         return;
@@ -302,13 +473,100 @@ if (typeof document !== 'undefined') {
       show(values);
     }
 
+    // Boxes 2 and 3.
+    function onSaveLater() {
+      var values = readInputs();
+      if (values) saveStep(state, values);
+      savedFrom = state.current;
+      showConfirm(state.answers.email || '', '');
+    }
+
+    function showConfirm(email, error) {
+      app.innerHTML = renderConfirm(email, error);
+      $('keep-going').onclick = function () { show(enterStep(state, savedFrom)); };
+      $('send-link').onclick = function () {
+        var address = $('confirm-email').value.trim();
+        if (!drafts.isEmail(address)) {
+          showConfirm(address, 'Enter a full email address so we can send the link.');
+          return;
+        }
+        this.disabled = true;
+        service.save({ step: savedFrom, answers: state.answers, email: address, replacesDraftId: draftId })
+          .then(function (result) {
+            draftId = result.draftId;
+            showSent(result.sentTo, true);
+          }, function () {
+            showConfirm(address, 'We couldn\'t send the link just now. Please try again.');
+          });
+      };
+    }
+
+    function showSent(sentTo, canChange) {
+      app.innerHTML = renderSent(sentTo, canChange);
+      var change = $('change-email');
+      if (change) change.onclick = function () { showConfirm(sentTo, ''); };
+    }
+
+    // Boxes 5 and 6: someone opened a link.
+    function openLinkFromAddress() {
+      var token = drafts ? drafts.readResumeToken(location.hash) : '';
+      if (!token) return false;
+      // Take the token out of the address bar and history straight away.
+      history.replaceState(null, '', location.pathname + location.search);
+      linkToken = token;
+      if (!service) { showLinkResult({ status: 'expired' }); return true; }
+      service.open(token).then(showLinkResult, function () { showLinkResult({ status: 'expired' }); });
+      return true;
+    }
+
+    function showLinkResult(result) {
+      if (result.status === 'good') { showZip(''); return; }
+      app.innerHTML = renderBadLink(result.status, result.sentTo, result.tooManyTries);
+      $('start-over').onclick = startOver;
+      var resend = $('resend');
+      if (resend) resend.onclick = function () {
+        this.disabled = true;
+        service.resend(linkToken).then(function (answer) {
+          if (answer.status === 'sent') showSent(answer.sentTo, false); else showLinkResult(answer);
+        });
+      };
+    }
+
+    function showZip(error) {
+      app.innerHTML = renderZip(error);
+      var input = $('zip-check');
+      input.focus();
+      $('show-answers').onclick = function () {
+        service.redeem(linkToken, input.value).then(function (result) {
+          if (result.status === 'wrong-zip') {
+            showZip('That ZIP code doesn\'t match what you saved. Check it and try again.');
+            return;
+          }
+          if (result.status !== 'good') { showLinkResult(result); return; }
+          // Box 7: back on the saved step with everything filled in.
+          state = createState();
+          draftId = result.draftId;
+          var values = restoreDraft(state, result);
+          history.replaceState({ step: 0 }, '');
+          for (var i = 1; i <= state.current; i++) history.pushState({ step: i }, '');
+          show(values, { welcome: true });
+        });
+      };
+    }
+
     window.addEventListener('popstate', function (event) {
       var index = event.state && typeof event.state.step === 'number' ? event.state.step : 0;
       show(goTo(state, index, readInputs()));
     });
 
-    history.replaceState({ step: 0 }, '');
-    show(enterStep(state, 0));
+    window.addEventListener('hashchange', openLinkFromAddress);
+
+    startService().then(function () {
+      if (!openLinkFromAddress()) {
+        history.replaceState({ step: 0 }, '');
+        show(enterStep(state, 0));
+      }
+    });
   })();
 }
 </script>
